@@ -1,5 +1,7 @@
 # RL78_F13_ISP_Boot_loader_Xmodem
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 XMODEM-CRC128 Boot for R5F10BMG. This device Boot supports only this update interface/protocol.
 
 ## Board and interface
@@ -29,14 +31,14 @@ Boot owns physical vectors: AA selects Boot handlers; 55 forwards through the Ap
 - `hal/isp/`: protocol and transport runtime; `hal/device/` and `hal/flash/` own hardware adapters.
 - `image_metadata.c/.h`, `image_metadata_profile.c`: independent parser and expected profile.
 
-App release/IRQ edits belong to the paired [App project](../RL78_F13_ISP_Boot_loader_Xmodem_app/README.md).
+App release/IRQ edits belong to the paired [App project](https://github.com/released/RL78_F13_ISP_Boot_loader_Xmodem_app).
 
 ## Build and files
 
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
@@ -101,11 +103,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## GitHub updates
 
